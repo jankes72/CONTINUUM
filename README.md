@@ -4,6 +4,12 @@ CONTINUUM is an autonomous AI-assisted software development environment. This
 repository is the implementation workspace; its authoritative specification is
 maintained in the SSI V5 MASTER documentation repository.
 
+Docelowo CONTINUUM będzie hybrydowym systemem AI do tworzenia kompletnych
+projektów. Małe modele lokalne mają działać jak „mrówki”: czytać dokumentację,
+analizować pliki i wykonywać zadania pomocnicze. Główne projektowanie,
+programowanie i generowanie kodu mają realizować duże modele dostępne online,
+tak aby ograniczyć lub wyeliminować koszty API.
+
 ## Current build state
 
 - Version: `0.1.0`
