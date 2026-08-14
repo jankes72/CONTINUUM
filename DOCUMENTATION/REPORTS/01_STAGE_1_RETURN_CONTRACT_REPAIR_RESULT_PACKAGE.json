@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "package_type": "REPAIR_RESULT",
+  "project": "SSI_SELF_DEVELOPMENT_ENGINE",
+  "stage": "STAGE_1_CORE_FOUNDATION",
+  "finding": "STAGE_1_RUNTIME_SNAPSHOT_RETURN_CONTRACT_VIOLATION",
+  "recorded_at": "2026-08-13T14:24:51+02:00",
+  "result": "PASS",
+  "review_decision": "APPROVED",
+  "changed_files": [
+    {"path": "CORE/runtime.py", "sha256": "06b838bdd2b184b62b649defb2e858608035d979c7790c7289760d329d3a9d80"},
+    {"path": "CORE/system_core.py", "sha256": "114e08d443ab85317b631556600c35aabb952a27d6e5d313384714f48a0ec742"},
+    {"path": "TESTS/test_core_foundation.py", "sha256": "95fdebfeb7975c85500963f3266f49bce4bb5ccee78655736ff060062526124a"}
+  ],
+  "contract_restored": {
+    "Runtime.initialize": "RuntimeSnapshot",
+    "Runtime.start": "RuntimeSnapshot",
+    "Runtime.shutdown": "RuntimeSnapshot",
+    "SystemCore.initialize": "RuntimeSnapshot",
+    "SystemCore.start": "RuntimeSnapshot",
+    "SystemCore.shutdown": "RuntimeSnapshot"
+  },
+  "test_evidence": {
+    "targeted_core": "37/37 PASS",
+    "full_regression": "54/54 PASS",
+    "direct_probe": "READY:2 -> RUNNING:3 -> STOPPED:5",
+    "compileall": "PASS",
+    "diff_check": "PASS",
+    "build_state_unchanged_during_repair": true,
+    "build_state_sha256": "9cf09a959f7a0880d1a8f235656136a9cfa032b77a0c7f43ed9b23fbcb47d377"
+  },
+  "remaining_repair_gaps": [],
+  "next_allowed_step": "REASSESS_STAGE_1_COMPLETION"
+}

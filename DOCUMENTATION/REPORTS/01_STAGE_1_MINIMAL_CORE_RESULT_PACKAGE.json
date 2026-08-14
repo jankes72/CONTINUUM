@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "package_type": "SUBSTAGE_IMPLEMENTATION_RESULT",
+  "project": "SSI_SELF_DEVELOPMENT_ENGINE",
+  "stage": "STAGE_1_CORE_FOUNDATION",
+  "substage": "STAGE_1_MINIMAL_CORE_RUNTIME",
+  "substage_origin": "CONTROLLER_DEFINED",
+  "contract": {
+    "path": "DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_1_MINIMAL_CORE_CONTRACT.md",
+    "version": "1.2.0",
+    "review_decision": "APPROVED"
+  },
+  "recorded_at": "2026-08-13T14:14:57+02:00",
+  "task_result": "PASS",
+  "workspace_files": [
+    {"path": "CORE/lifecycle.py", "sha256": "a0bbeb9bd76563998cf29b6c3aa20fb72a292cb32621f0f72716bd0dde8e1db8"},
+    {"path": "CORE/state_manager.py", "sha256": "f237bdd6a755f44423dcba585255e8a72b0b3072a3daba1488310ce06daefb02"},
+    {"path": "CORE/runtime.py", "sha256": "83949c6b701ab47ceb45a427dc632e35358c8b99f2480eeda5b511cfb6a680ea"},
+    {"path": "CORE/system_core.py", "sha256": "51824a8156db2f8930a02486cf9ef506ee4931566292437382610582bb9b7c71"},
+    {"path": "TESTS/test_core_foundation.py", "sha256": "51406bb3975cea20a9df077519c7939a65252b739370cb9d790fd5e72b2b89d1"}
+  ],
+  "protected_baseline": [
+    {"path": "RUNTIME/current_build_state.json", "sha256_before": "73500922a8d3d52b17f7eefdec9ce0a334e942f8cee4c228866e2b46d52e95ad", "sha256_after": "73500922a8d3d52b17f7eefdec9ce0a334e942f8cee4c228866e2b46d52e95ad"},
+    {"path": "CONFIG/runtime_config.json", "sha256": "c33c53e12e9a6210f646788c90275a23f1d55fb4592771fca39becc8370f167b"},
+    {"path": "main.py", "sha256": "74a0dc48a7cf12a9743201859df2c392b602d094cb6332391f4b2b22ea15d9c3"}
+  ],
+  "test_evidence": [
+    {
+      "command": "python3 -m compileall -q CORE TESTS",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 -m unittest TESTS.test_core_foundation -v",
+      "exit_code": 0,
+      "tests_run": 36,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "stdout": "",
+      "stderr": "Verbose unittest output; summary: Ran 36 tests in 0.053s; OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s TESTS -p 'test_*.py' -v",
+      "exit_code": 0,
+      "tests_run": 53,
+      "failures": 0,
+      "errors": 0,
+      "result": "PASS",
+      "stdout": "",
+      "stderr": "Verbose unittest output; summary: Ran 53 tests in 0.086s; OK"
+    },
+    {
+      "command": "python3 main.py --status",
+      "exit_code": 0,
+      "result": "PASS",
+      "observed": "STAGE_1_CORE_FOUNDATION / IN_PROGRESS / STAGE_1_CORE_FOUNDATION"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "scope_checks": {
+    "future_subsystem_imports": "NONE",
+    "build_control_state_opened_by_core": false,
+    "operational_persistence": false,
+    "main_modified": false,
+    "configuration_modified": false,
+    "stage_0_reports_modified": false
+  },
+  "implementation_review": {
+    "initial_decision": "REVISION_REQUIRED",
+    "final_decision": "APPROVED",
+    "final_snapshot_hashes_verified": true,
+    "isolated_full_tests": "53/53 PASS"
+  },
+  "detected_problems": [],
+  "unknowns": [
+    "NEXT_STAGE_1_SUBSTAGE",
+    "STAGE_1_COMPLETION_DECISION"
+  ],
+  "substage_result": "PASS",
+  "stage_result": "NOT_DECIDED",
+  "next_allowed_step": "INDEPENDENT_RESULT_VALIDATION",
+  "rollback_reference": "Remove only the four new CORE Python files and TESTS/test_core_foundation.py; controller/test migration and state changes require their own controlled rollback artifacts."
+}

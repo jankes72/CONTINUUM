@@ -1,0 +1,6 @@
+{
+  "database_system_enabled": true,
+  "driver": "sqlite3",
+  "database_path": "DATA/continuum.db",
+  "stage_note": "SQLite database foundation is enabled for controlled local persistence."
+}

@@ -1,0 +1,11 @@
+{
+  "project_id": "SSI_SELF_DEVELOPMENT_ENGINE",
+  "system_id": "CONTINUUM",
+  "version": "0.1.0",
+  "environment": "development",
+  "paths": {
+    "data": "DATA",
+    "logs": "LOGS",
+    "runtime": "RUNTIME"
+  }
+}

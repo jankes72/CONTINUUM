@@ -1,0 +1,6 @@
+{
+  "model_system_enabled": false,
+  "default_model": null,
+  "registry_path": "MODEL_SYSTEM/model_registry.json",
+  "stage_note": "Model integration is deferred to its documented build stage."
+}

@@ -1,0 +1,6 @@
+{
+  "mode": "bootstrap",
+  "allow_unimplemented_services": false,
+  "state_path": "RUNTIME/current_build_state.json",
+  "log_level": "INFO"
+}

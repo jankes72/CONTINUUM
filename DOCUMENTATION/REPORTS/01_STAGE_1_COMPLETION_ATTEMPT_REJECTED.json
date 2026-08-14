@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "package_type": "AUDIT_SUPERSESSION_NOTICE",
+  "project": "SSI_SELF_DEVELOPMENT_ENGINE",
+  "stage": "STAGE_1_CORE_FOUNDATION",
+  "status": "REJECTED_AFTER_POST_VALIDATION_PROBE",
+  "reason": "The first completion attempt did not detect that lifecycle operations returned None instead of RuntimeSnapshot.",
+  "historical_attempt": [
+    {"path": "DOCUMENTATION/REPORTS/01_STAGE_1_COMPLETION_RESULT_PACKAGE.json", "sha256": "434284e0d42df645984f9b7f6f441edfe1def5b590d2eed438ba943e0d5e8864"},
+    {"path": "DOCUMENTATION/REPORTS/01_STAGE_1_COMPLETION_WORKING_HANDOFF.json", "sha256": "f6bad7341cec6f3ab3fb86a8baa61358ba29fd28555a21ae42276e6c496ac948"}
+  ],
+  "historical_files_modified": false,
+  "superseding_repair": "DOCUMENTATION/REPORTS/01_STAGE_1_RETURN_CONTRACT_REPAIR_RESULT_PACKAGE.json",
+  "active_completion_authority": "NONE_UNTIL_REASSESSMENT"
+}
