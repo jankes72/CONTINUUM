@@ -13,14 +13,14 @@ tak aby ograniczyć lub wyeliminować koszty API.
 ## Current build state
 
 - Version: `0.1.0`
-- Stage: `STAGE_6_MEMORY_SYSTEM`
-- Substage: `STAGE_6_VOLATILE_MEMORY_FOUNDATION` (controller-defined)
+- Stage: `STAGE_7_TASK_SYSTEM`
+- Substage: `STAGE_7_LOCAL_TASK_FOUNDATION` (controller-defined)
 - Status: `COMPLETE`
 - Substage status: `COMPLETE`
-- Next stage: `STAGE_7_TASK_SYSTEM`
+- Next stage: `STAGE_8_AGENT_SYSTEM`
 - Next substage: `UNKNOWN`
-- Next allowed step: prepare the Stage 7 Task System Context Package
-- Stage 7 implementation authorized: no
+- Next allowed step: prepare the Stage 8 Agent System Context Package
+- Stage 8 implementation authorized: no
 
 Stage 0 is complete. The reviewed
 [Minimal Core Contract](DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_1_MINIMAL_CORE_CONTRACT.md)
@@ -45,8 +45,10 @@ active. Earlier Stage 5 result and handoff records remain audit history. The
 Stage 6 Memory System Context Package and reviewed contract have produced a
 validated volatile local-memory foundation: normalized immutable records,
 safe bounded retrieval and deterministic consolidation. Stage 6 is complete.
-Only preparation of the Stage 7 Task System Context Package is authorized;
-Task System implementation remains unauthorized.
+The Stage 7 Task System is complete: it provides a bounded local task queue,
+deterministic priority scheduling and allowlisted in-process execution without
+shell commands or agents. Only preparation of the Stage 8 Agent System Context
+Package is authorized.
 
 ## Requirements
 
