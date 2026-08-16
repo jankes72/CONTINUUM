@@ -1,0 +1,23 @@
+{
+  "artifact_type": "RESULT_PACKAGE",
+  "version": 2,
+  "supersedes": {"path": "DOCUMENTATION/REPORTS/05_STAGE_5_LOCAL_API_FOUNDATION_RESULT_PACKAGE.json", "sha256": "22bc6474a5f7a8f536d5225e590bcf0d636ccd49f763a1eb360661cd9fc422be", "reason": "API contract test matrix was incomplete"},
+  "stage": "STAGE_5_API_LAYER",
+  "substage": "STAGE_5_LOCAL_API_FOUNDATION",
+  "task_result": "PASS",
+  "substage_result": "PASS",
+  "stage_result": "COMPLETE",
+  "binding_goal": "Stworzenie oficjalnych interfejsów.",
+  "binding_outcome": "Moduły posiadają kontrolowane połączenia.",
+  "contract": {"path": "DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_5_API_LAYER_CONTRACT.md", "sha256": "739eb624f6d38db6094a2d922dcbed7855466ac7c321788c64388b658783ebb7", "version": "1.0.0"},
+  "implementation_artifacts": [
+    {"path":"API/api_core.py","sha256":"6a8ebfa183e9872e2ef548bb9e61aa21d806b47e72ebcf38362e709e111f57d5"},
+    {"path":"API/router.py","sha256":"6552533b4aa2f8f9dcb86b9deff2ce2f006d0c71f39d5a3b109ff5506d691ccf"},
+    {"path":"API/interfaces/contracts.py","sha256":"31fa79b01625082d09fd73ccbd92435cbb43a6ad5a6cf1bf5b2f9465f7c0b221"}
+  ],
+  "test_matrix": {"api_targeted": 12, "full_regression": 198, "resource_warnings_fatal": true, "failures": 0, "errors": 0},
+  "protected_evidence": {"database_sha256":"16524108b92ce4357adad08cc9dccf9172923697f9f3ce71efc9d63136499522","database_config_sha256":"0d0010d64a554c7b5113069c5dfbb723a572fe6c3ba9351b468e124d2a24d235"},
+  "scope_verification": {"network_listener":false,"database_modified":false,"configuration_modified":false,"core_modified":false,"message_system_modified":false,"ssc_integration":false},
+  "remaining_blockers": [],
+  "next_transition": {"next_stage":"STAGE_6_MEMORY_SYSTEM","next_stage_origin":"CONTROLLER_IDENTIFIER_FOR_BINDING_ETAP_6_MEMORY_SYSTEM","next_substage":null,"next_substage_status":"UNKNOWN","next_stage_implementation_authorized":false,"next_allowed_step":"PREPARE_STAGE_6_CONTEXT_PACKAGE"}
+}
