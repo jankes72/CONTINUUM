@@ -13,14 +13,14 @@ tak aby ograniczyć lub wyeliminować koszty API.
 ## Current build state
 
 - Version: `0.1.0`
-- Stage: `STAGE_5_API_LAYER`
-- Substage: `STAGE_5_LOCAL_API_FOUNDATION` (controller-defined)
+- Stage: `STAGE_6_MEMORY_SYSTEM`
+- Substage: `STAGE_6_VOLATILE_MEMORY_FOUNDATION` (controller-defined)
 - Status: `COMPLETE`
 - Substage status: `COMPLETE`
-- Next stage: `STAGE_6_MEMORY_SYSTEM`
+- Next stage: `STAGE_7_TASK_SYSTEM`
 - Next substage: `UNKNOWN`
-- Next allowed step: design the Stage 6 Memory System Contract
-- Stage 6 implementation authorized: no
+- Next allowed step: prepare the Stage 7 Task System Context Package
+- Stage 7 implementation authorized: no
 
 Stage 0 is complete. The reviewed
 [Minimal Core Contract](DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_1_MINIMAL_CORE_CONTRACT.md)
@@ -42,8 +42,11 @@ v1.1 have been implemented and validated. Stage 4 is complete: modules can
 communicate synchronously within one process using request/response and events.
 Stage 5 API test-completion repair is complete and its V2 validation chain is
 active. Earlier Stage 5 result and handoff records remain audit history. The
-Stage 6 Memory System Context Package is complete. Contract design is the
-only next step; Memory System implementation remains unauthorized.
+Stage 6 Memory System Context Package and reviewed contract have produced a
+validated volatile local-memory foundation: normalized immutable records,
+safe bounded retrieval and deterministic consolidation. Stage 6 is complete.
+Only preparation of the Stage 7 Task System Context Package is authorized;
+Task System implementation remains unauthorized.
 
 ## Requirements
 

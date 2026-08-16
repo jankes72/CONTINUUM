@@ -15,6 +15,7 @@ class MemoryTests(unittest.TestCase):
   core.store(item)
   with self.assertRaises(DuplicateMemoryError): core.store(item)
   with self.assertRaises(MemoryValidationError): MemoryRecord('bad','module.a','experience',datetime.now(timezone.utc),{})
+  with self.assertRaises(MemoryValidationError): MemoryRecord('mem_'+'d'*32,'module.a','experience',datetime.now(timezone.utc),{'access_token':'x'})
  def test_lifecycle_is_closed(self):
   core=MemoryCore()
   with self.assertRaises(RuntimeError): core.retrieve()

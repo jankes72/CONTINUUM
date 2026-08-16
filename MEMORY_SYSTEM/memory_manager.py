@@ -2,8 +2,8 @@
 from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime
-import re, threading
+from datetime import datetime, timedelta
+import re, threading, unicodedata
 from types import MappingProxyType
 from typing import Any
 
@@ -11,14 +11,22 @@ class MemoryError(Exception): pass
 class DuplicateMemoryError(MemoryError): pass
 class MemoryValidationError(MemoryError): pass
 
-def _freeze(v: Any, depth: int=0) -> Any:
+_SECRET=re.compile(r"secret|password|token|credential|authorization|cookie",re.I)
+def _freeze(v: Any, depth: int=0, count: list[int]|None=None) -> Any:
+    count=[0] if count is None else count
     if depth > 16: raise MemoryValidationError("depth")
+    count[0]+=1
+    if count[0]>4096: raise MemoryValidationError("nodes")
     if type(v) in (type(None), bool, int, str):
         if type(v) is str and len(v)>8192: raise MemoryValidationError("string")
         return v
     if isinstance(v, Mapping):
-        return MappingProxyType({str(k): _freeze(x, depth+1) for k,x in v.items()})
-    if type(v) in (list,tuple): return tuple(_freeze(x,depth+1) for x in v)
+        copied={}
+        for k,x in v.items():
+            if type(k) is not str or _SECRET.search(k): raise MemoryValidationError("key")
+            copied[k]=_freeze(x,depth+1,count)
+        return MappingProxyType(copied)
+    if type(v) in (list,tuple): return tuple(_freeze(x,depth+1,count) for x in v)
     raise MemoryValidationError("value")
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +35,7 @@ class MemoryRecord:
     def __post_init__(self) -> None:
         if type(self.memory_id) is not str or not re.fullmatch(r"mem_[0-9a-f]{32}", self.memory_id): raise MemoryValidationError("memory_id")
         if any(type(x) is not str or not re.fullmatch(r"[a-z][a-z0-9_.-]{0,63}", x) for x in (self.source,self.kind)): raise MemoryValidationError("label")
-        if type(self.created_at) is not datetime or self.created_at.tzinfo is None: raise MemoryValidationError("created_at")
+        if type(self.created_at) is not datetime or self.created_at.tzinfo is None or self.created_at.utcoffset()!=timedelta(0): raise MemoryValidationError("created_at")
         if not isinstance(self.data, Mapping): raise MemoryValidationError("data")
         object.__setattr__(self,"data",_freeze(self.data))
 
