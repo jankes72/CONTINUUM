@@ -13,14 +13,14 @@ tak aby ograniczyć lub wyeliminować koszty API.
 ## Current build state
 
 - Version: `0.1.0`
-- Stage: `STAGE_4_MESSAGE_SYSTEM`
-- Substage: `STAGE_4_IN_PROCESS_MESSAGE_BUS` (controller-defined)
+- Stage: `STAGE_8_AGENT_SYSTEM`
+- Substage: `STAGE_8_STATIC_AGENT_ROLES` (controller-defined)
 - Status: `COMPLETE`
 - Substage status: `COMPLETE`
-- Next stage: `STAGE_5_API_LAYER`
+- Next stage: `STAGE_9_KNOWLEDGE_SYSTEM`
 - Next substage: `UNKNOWN`
-- Next allowed step: prepare the Stage 5 API Layer Context Package
-- Stage 5 implementation authorized: no
+- Next allowed step: prepare the Stage 9 Knowledge System Context Package
+- Stage 9 implementation authorized: no
 
 Stage 0 is complete. The reviewed
 [Minimal Core Contract](DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_1_MINIMAL_CORE_CONTRACT.md)
@@ -40,9 +40,15 @@ complete. The Stage 4 Message System Context Package and reviewed
 [Message System Contract](DOCUMENTATION/PROJECT_BUILD_PLAN/STAGE_4_MESSAGE_SYSTEM_CONTRACT.md)
 v1.1 have been implemented and validated. Stage 4 is complete: modules can
 communicate synchronously within one process using request/response and events.
-Only preparation of the Stage 5 API Layer Context Package is authorized;
-network/API implementation, persistence, Core wiring and future-domain
-integration remain out of scope.
+Stage 5 API test-completion repair is complete and its V2 validation chain is
+active. Earlier Stage 5 result and handoff records remain audit history. The
+Stage 6 Memory System Context Package and reviewed contract have produced a
+validated volatile local-memory foundation: normalized immutable records,
+safe bounded retrieval and deterministic consolidation. Stage 6 is complete.
+The Stage 7 Task System is complete. Stage 8 is also complete: it provides
+five internally registered roles with no model, command, database or memory
+authority. Only preparation of the Stage 9 Knowledge System Context Package is
+authorized.
 
 ## Requirements
 
@@ -55,6 +61,12 @@ No third-party runtime dependency is required at Stage 0.
 ```bash
 python3 main.py --status
 python3 -m unittest discover -s TESTS -p 'test_*.py' -v
+```
+
+Quick local API check:
+
+```bash
+python3 -m unittest TESTS.test_api_core TESTS.test_api_router TESTS.test_api_interfaces TESTS.test_api_integration -v
 ```
 
 ## Project layout

@@ -3,7 +3,8 @@
 ## 1. Document status
 
 - Artifact: discovery and planning context only
-- Prepared from: the validated local Stage 0–4 workspace
+- Prepared from: the validated local Stage 0–4 workspace and the authoritative
+  SSI V5 MASTER build-order documentation
 - Current controller position: Stage 4 complete
 - Next controller identifier: `STAGE_5_API_LAYER`
 - Current permission: `PREPARE_STAGE_5_CONTEXT_PACKAGE`
@@ -18,10 +19,11 @@ state transitions.
 ## 2. Evidence boundary
 
 The repository README says that the authoritative specification is maintained
-in a separate SSI V5 MASTER documentation repository. That repository is not
-present in this workspace. No local document supplies a binding Stage 5 API
-protocol, endpoint catalogue, transport, framework, authentication model, or
-substage identifier.
+in the SSI V5 MASTER documentation repository. Its binding build-order plan is
+available at `/home/jankes72/Pulpit/projekty/SSI_V5_MASTER/CONTINUUM/` and was
+read for this context package. It supplies the Stage 5 goal, required paths and
+outcome, but no protocol, endpoint catalogue, transport, framework,
+authentication model, or substage identifier.
 
 This package therefore uses only:
 
@@ -31,8 +33,8 @@ This package therefore uses only:
 - predecessor contracts where they define protected boundaries;
 - the current configuration and bootstrap entry point.
 
-Any conflict with later supplied master documentation must stop contract work
-and be resolved before implementation.
+Any conflict with another master document must stop contract work and be
+resolved before implementation.
 
 ## 3. Confirmed controller state
 
@@ -52,18 +54,28 @@ The Stage 4 handoff records a full suite of 185 passing tests with resource
 warnings treated as fatal. Context preparation does not replace or weaken that
 acceptance evidence.
 
-## 4. Binding Stage 5 outcome presently discoverable
+## 4. Binding Stage 5 objective and outcome
 
-Local predecessor documents identify Stage 5 as the official API Layer. They do
-not define its complete binding obligation. The smallest defensible outcome for
-a future contract is:
+The authoritative `07_BUILD_ORDER_PLAN.md` defines ETAP 5 exactly as:
+
+```text
+goal: Stworzenie oficjalnych interfejsów.
+paths:
+  API/api_core.py
+  API/router.py
+  API/interfaces/
+outcome: Moduły posiadają kontrolowane połączenia.
+```
+
+It does not define the protocol or trust boundary. The smallest defensible
+interpretation for a future reviewed contract is:
 
 > Expose a reviewed external or application-facing boundary over explicitly
 > selected existing capabilities without allowing transport input to bypass
 > validation, lifecycle, message, configuration, database, or security
 > boundaries.
 
-This wording is a context conclusion, not an implementation contract. In
+This interpretation is a context conclusion, not an implementation contract. In
 particular, “API” does not by itself mean REST, HTTP, JSON, TCP, WebSocket,
 GraphQL, a command-line interface, or an Internet-facing service.
 
@@ -244,8 +256,8 @@ an adapter. This is only a proposal. It is not an accepted identifier, and no
 choice of HTTP, framework, route, or authentication follows from it.
 
 Alternative valid outcomes include an in-process application API with no
-network listener, or stopping until the master documentation provides the
-binding API definition.
+network listener, or stopping until the missing protocol/security decisions are
+reviewed.
 
 ## 10. Required contract deliverables
 
@@ -322,10 +334,10 @@ Stop contract or implementation work if:
 
 ## 14. Recommended next controlled action
 
-The controller or project owner should obtain the binding SSI V5 Stage 5 source,
-assign or confirm the Stage 5 substage identifier, and authorize preparation of
-a reviewed executable Stage 5 API Layer Contract. Until that transition is
-recorded, API implementation remains unauthorized.
+The controller or project owner should assign or confirm the Stage 5 substage
+identifier and authorize preparation of a reviewed executable Stage 5 API Layer
+Contract. Until that transition is recorded, API implementation remains
+unauthorized.
 
 Suggested contract prompt after authorization:
 
